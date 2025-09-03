@@ -1,0 +1,3 @@
+[submodule "blutgang"]
+	path = blutgang
+	url = git@github.com:rainshowerLabs/blutgang.git

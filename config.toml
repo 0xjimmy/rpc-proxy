@@ -1,0 +1,169 @@
+[blutgang]
+do_clear = false
+address = "127.0.0.1:11453"
+max_consecutive = 100
+ma_length = 100
+sort_on_startup = true
+health_check = true
+header_check = true
+ttl = 3600  # Cache TTL 1h to reduce reorg-related clears
+max_retries = 32
+expected_block_time = 200  # Base block time ~2s
+health_check_ttl = 10000  # 10s health check interval
+supress_rpc_check = false
+reorg_threshold = 3  # Ignore reorgs < 3 blocks
+enable_ws = false  # Set to true if using WebSocket endpoints
+prometheus = false  # Enable for monitoring if needed
+log_level = "info"
+
+[admin]
+enabled = true  # Enable for debugging pool
+address = "127.0.0.1:5715"
+readonly = true
+jwt = false
+key = ""
+
+[sled]
+db_path = "./blutgang-cache-8453"
+mode = "HighThroughput"
+cache_capacity = 1000000000  # 1GB cache
+temporary = false  # v0.4.0: Use persistent DB
+compression = false
+print_profile = false
+flush_every_ms = 1000  # 1s flush interval
+
+[rpc1]
+url = "https://base.llamarpc.com"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc2]
+url = "https://mainnet.base.org"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc3]
+url = "https://developer-access-mainnet.base.org"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc4]
+url = "https://base-mainnet.diamondswap.org/rpc"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc5]
+url = "https://base.public.blockpi.network/v1/rpc/public"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc6]
+url = "https://1rpc.io/base"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc7]
+url = "https://base-public.nodies.app"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc8]
+url = "https://base.meowrpc.com"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc9]
+url = "https://base-mainnet.public.blastapi.io"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc10]
+url = "https://base.gateway.tenderly.co"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc11]
+url = "https://gateway.tenderly.co/public/base"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc12]
+url = "https://rpc.notadegen.com/base"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc13]
+url = "https://base-rpc.publicnode.com"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc14]
+url = "https://base.drpc.org"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc15]
+url = "https://base.api.onfinality.io/public"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc16]
+url = "https://public.stackup.sh/api/v1/node/base-mainnet"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc17]
+url = "https://base-mainnet.gateway.tatum.io"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc18]
+url = "https://base.rpc.subquery.network/public"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc19]
+url = "https://api.zan.top/base-mainnet"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc20]
+url = "https://endpoints.omniatech.io/v1/base/mainnet/public"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc21]
+url = "https://base.lava.build"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc22]
+url = "https://rpc.numa.network/base"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc23]
+url = "https://0xrpc.io/base"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc24]
+url = "https://rpc.owlracle.info/base/70d38ce1826c4a60bb2a8e05a6c8b20f"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc25]
+url = "https://base.therpc.io"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc26]
+url = "https://rpc.poolz.finance/base"
+max_consecutive = 100
+max_per_second = 100
+
+[rpc27]
+url = "https://base.rpc.grove.city/v1/01fdb492"
+max_consecutive = 100
+max_per_second = 100
+
