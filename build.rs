@@ -58,16 +58,16 @@ fn main() {
         let chain_dir = data_dir.join(chain_id.to_string());
         fs::create_dir_all(&chain_dir).expect("Failed to create chain directory");
 
-        // Generate RPC sections with varied rate limits for better load distribution
+        // Generate RPC sections with fast rotation: 5-10 req/sec, rotate every 2-5 requests
         let mut rpc_sections = String::new();
         let max_rpcs = 50.min(rpcs.len());
 
-        // Define different rate limit tiers for better load balancing
+        // Define rate limit tiers for fast rotation: 5-10 req/sec, rotate every 2-5 requests
         let rate_limit_tiers = [
-            (50, 30),   // Conservative tier for public/free endpoints
-            (100, 60),  // Moderate tier for semi-public endpoints
-            (200, 120), // Standard tier for most endpoints
-            (300, 180), // High tier for premium endpoints
+            (2, 5),   // Fast rotation tier 1
+            (3, 7),   // Fast rotation tier 2
+            (4, 8),   // Fast rotation tier 3
+            (5, 10),  // Fast rotation tier 4
         ];
 
         for i in 0..max_rpcs {
@@ -100,7 +100,7 @@ fn main() {
             .replace("./blutgang-cache-8453", &format!("./blutgang-cache-{}", chain_id))
             .replace("127.0.0.1:11453", &format!("127.0.0.1:{}", 11453 + chain_id % 1000))
             .replace("127.0.0.1:5715", &format!("127.0.0.1:{}", 5715 + chain_id % 1000))
-            .replace("max_consecutive = 100", "max_consecutive = 200")  // More conservative global default
+            .replace("max_consecutive = 100", "max_consecutive = 10")  // Fast rotation global default
             .replace("expected_block_time = 200", &format!("expected_block_time = {}", expected_block_time))
             .replace("header_check = true", "header_check = false")  // More error resistant
             .replace("health_check_ttl = 10000", "health_check_ttl = 45000")  // Less frequent health checks
