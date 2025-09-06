@@ -8,6 +8,7 @@ use tokio::process::Command;
 use tokio::sync::{RwLock, Semaphore};
 use tokio::time::{Duration, timeout, interval};
 use axum::body::Body;
+use tower_http::cors::{Any, CorsLayer};
 
 #[derive(Parser)]
 #[command(name = "rpc-proxy")]
@@ -664,6 +665,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         cleanup_idle_instances(cleanup_state).await;
     });
 
+    let cors_layer = CorsLayer::new()
+        .allow_origin(Any)
+        .allow_methods(Any)
+        .allow_headers(Any);
+
     let app = Router::new()
         .route("/", get(root_handler))
         .route("/rpc/:chain_id", any(proxy_handler))
@@ -671,6 +677,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/health", get(health_handler))
         .route("/status", get(status_handler))
         .route("/status/:chain_id", get(chain_status_handler))
+        .layer(cors_layer)
         .with_state(state.clone());
 
     let addr: std::net::SocketAddr = format!("{}:{}", args.host, args.port).parse()?;
